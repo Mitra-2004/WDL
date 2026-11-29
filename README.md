@@ -15,6 +15,6 @@ Open either HTML file in a modern browser. Both examples use inline CSS and Java
 4. Leave optional radio buttons and checkboxes unselected; confirm the corresponding cells are empty.
 5. Reload the page; confirm previous entries are not persisted.
 
-## Known security limitation
+## Safe form rendering
 
-Both exercises currently assign form values to `innerHTML`. This interprets user-entered markup instead of treating it as plain text. Before hosting these examples for untrusted input, replace those assignments with `textContent` and verify that ordinary entries still display correctly and that a harmless literal string such as `<b>Example</b>` is displayed as text rather than rendered markup. This documentation does not modify the exercises or claim that the fix has been implemented.
+Both exercises now assign submitted values using `textContent` rather than `innerHTML`. Verify that ordinary entries still display correctly and that a harmless literal string such as `<b>Example</b>` appears as text rather than rendered markup. This protects these table-cell assignments; it is not a comprehensive security audit. Browser regression checks have not yet been run.
