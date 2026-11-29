@@ -7,6 +7,10 @@
 
 Open either HTML file in a modern browser. Both examples use inline CSS and JavaScript and require no backend. Submitted rows are held in the page DOM and disappear on reload. Use fictional information only.
 
+## PHP exercise
+
+[Student marks](17.Students_Marks.php) requires PHP rather than opening the file directly in a browser. From the repository root, run `php -S 127.0.0.1:8000` and open `http://127.0.0.1:8000/17.Students_Marks.php`. Enter five marks between 0 and 100. For marks 10, 20, 30, 40 and 50, the expected total is 150 and average is 30.00. The built-in PHP server is for local development only.
+
 ## Manual regression checklist
 
 1. Submit a valid fictional name with selected options; confirm exactly one row is appended and the form resets.
