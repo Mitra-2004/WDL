@@ -153,10 +153,9 @@ var course=c?c.value:"";
 var g=document.querySelector('input[name="gender"]:checked');
 var gender=g?g.value:"";
 
-var hobbies="";
-document.querySelectorAll(".hobby:checked").forEach(function(h){
-hobbies+=h.value+" ";
-});
+var hobbies=Array.from(document.querySelectorAll(".hobby:checked"), function(h){
+return h.value;
+}).join(", ");
 
 var row=document.getElementById("table").insertRow();
 
