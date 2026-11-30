@@ -27,3 +27,11 @@ Both exercises now assign submitted values using `textContent` rather than `inne
 
 - [Keyboard accessibility](docs/form-accessibility-checks.md)
 - [Marks calculation boundary cases](docs/marks-boundary-checks.md)
+
+## Input validation
+
+- Portfolio and survey names are trimmed; whitespace-only names are rejected.
+- Survey age accepts whole numbers from 0 to 120. Check both endpoints, negative values, fractional values and 121.
+- The PHP exercise validates the name and exactly five integer marks on the server, even when browser validation is bypassed. Try a missing marks field, four marks, six marks and a mark of 101; each should produce a validation message instead of results.
+- Selected hobbies and interests are displayed as comma-separated values.
+- These are expected behaviors for manual verification, not a record of completed test runs.
