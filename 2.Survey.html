@@ -164,10 +164,9 @@ var age=document.getElementById("age").value;
 var g=document.querySelector('input[name="gender"]:checked');
 var gender=g?g.value:"";
 
-var interests="";
-document.querySelectorAll(".interest:checked").forEach(function(i){
-interests+=i.value+" ";
-});
+var interests=Array.from(document.querySelectorAll(".interest:checked"), function(i){
+return i.value;
+}).join(", ");
 
 var row=document.getElementById("table").insertRow();
 
