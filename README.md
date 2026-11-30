@@ -22,3 +22,8 @@ Open either HTML file in a modern browser. Both examples use inline CSS and Java
 ## Safe form rendering
 
 Both exercises now assign submitted values using `textContent` rather than `innerHTML`. Verify that ordinary entries still display correctly and that a harmless literal string such as `<b>Example</b>` appears as text rather than rendered markup. This protects these table-cell assignments; it is not a comprehensive security audit. Browser regression checks have not yet been run.
+
+## Additional manual QA
+
+- [Keyboard accessibility](docs/form-accessibility-checks.md)
+- [Marks calculation boundary cases](docs/marks-boundary-checks.md)
