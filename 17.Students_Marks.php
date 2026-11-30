@@ -95,23 +95,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   <form method="POST">
 
-    <label>Student Name</label>
-    <input type="text" name="name" placeholder="Enter name" required>
+    <label for="student-name">Student Name</label>
+    <input id="student-name" type="text" name="name" placeholder="Enter name" required>
 
-    <label>Subject 1 Marks</label>
-    <input type="number" name="marks[]" min="0" max="100" required>
+    <label for="mark-1">Subject 1 Marks</label>
+    <input id="mark-1" type="number" name="marks[]" min="0" max="100" required>
 
-    <label>Subject 2 Marks</label>
-    <input type="number" name="marks[]" min="0" max="100" required>
+    <label for="mark-2">Subject 2 Marks</label>
+    <input id="mark-2" type="number" name="marks[]" min="0" max="100" required>
 
-    <label>Subject 3 Marks</label>
-    <input type="number" name="marks[]" min="0" max="100" required>
+    <label for="mark-3">Subject 3 Marks</label>
+    <input id="mark-3" type="number" name="marks[]" min="0" max="100" required>
 
-    <label>Subject 4 Marks</label>
-    <input type="number" name="marks[]" min="0" max="100" required>
+    <label for="mark-4">Subject 4 Marks</label>
+    <input id="mark-4" type="number" name="marks[]" min="0" max="100" required>
 
-    <label>Subject 5 Marks</label>
-    <input type="number" name="marks[]" min="0" max="100" required>
+    <label for="mark-5">Subject 5 Marks</label>
+    <input id="mark-5" type="number" name="marks[]" min="0" max="100" required>
 
     <button type="submit">Calculate</button>
 
