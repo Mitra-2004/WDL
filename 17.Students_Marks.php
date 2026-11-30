@@ -14,8 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $marks = array_map('intval', $rawMarks);
     $total = array_sum($marks);
     $avg = $total / 5;
-    $upper = htmlspecialchars(strtoupper($rawName), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-    $len = strlen($rawName);
+    $upper = htmlspecialchars((function_exists('mb_strtoupper') ? mb_strtoupper($rawName, 'UTF-8') : strtoupper($rawName)), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    $len = function_exists('mb_strlen') ? mb_strlen($rawName, 'UTF-8') : preg_match_all('/./us', $rawName);
+    if ($len === false) { $len = strlen($rawName); }
   }
 }
 ?>
