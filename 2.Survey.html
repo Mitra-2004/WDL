@@ -150,7 +150,14 @@ function addData(e){
 
 e.preventDefault();
 
-var name=document.getElementById("name").value;
+var nameInput=document.getElementById("name");
+var name=nameInput.value.trim();
+if(!name){
+  nameInput.setCustomValidity("Enter a name.");
+  nameInput.reportValidity();
+  nameInput.setCustomValidity("");
+  return;
+}
 var age=document.getElementById("age").value;
 
 var g=document.querySelector('input[name="gender"]:checked');
