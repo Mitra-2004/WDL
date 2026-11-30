@@ -1,11 +1,22 @@
 <?php
+$error = null;
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-  $name = htmlspecialchars($_POST['name']);
-  $marks = array_map('intval', $_POST['marks']);
-  $total = array_sum($marks);
-  $avg = $total / count($marks);
-  $upper = strtoupper($name);
-  $len = strlen($name);
+  $rawName = $_POST['name'] ?? '';
+  $rawMarks = $_POST['marks'] ?? [];
+  if (!is_string($rawName) || trim($rawName) === '' || !is_array($rawMarks) || count($rawMarks) !== 5 ||
+      count(array_filter($rawMarks, function ($mark) {
+        return filter_var($mark, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 100]]) !== false;
+      })) !== 5) {
+    $error = 'Enter a name and exactly five integer marks from 0 to 100.';
+  } else {
+    $rawName = trim($rawName);
+    $name = htmlspecialchars($rawName, ENT_QUOTES, 'UTF-8');
+    $marks = array_map('intval', $rawMarks);
+    $total = array_sum($marks);
+    $avg = $total / 5;
+    $upper = htmlspecialchars(strtoupper($rawName), ENT_QUOTES, 'UTF-8');
+    $len = strlen($rawName);
+  }
 }
 ?>
 <!DOCTYPE html>
@@ -106,7 +117,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   </form>
 
-  <?php if ($_SERVER['REQUEST_METHOD'] == 'POST'): ?>
+  <?php if ($error !== null): ?>
+  <p role="alert"><?= $error ?></p>
+  <?php elseif ($_SERVER['REQUEST_METHOD'] == 'POST'): ?>
 
   <div class="result">
     <h3>Results for <?= $name ?></h3>
