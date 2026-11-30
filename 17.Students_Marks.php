@@ -10,18 +10,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $error = 'Enter a name and exactly five integer marks from 0 to 100.';
   } else {
     $rawName = trim($rawName);
-    $name = htmlspecialchars($rawName, ENT_QUOTES, 'UTF-8');
+    $name = htmlspecialchars($rawName, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $marks = array_map('intval', $rawMarks);
     $total = array_sum($marks);
     $avg = $total / 5;
-    $upper = htmlspecialchars(strtoupper($rawName), ENT_QUOTES, 'UTF-8');
+    $upper = htmlspecialchars(strtoupper($rawName), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     $len = strlen($rawName);
   }
 }
 ?>
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <title>Student Marks</title>
 
 <style>
