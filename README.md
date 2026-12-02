@@ -37,3 +37,5 @@ Both exercises now assign submitted values using `textContent` rather than `inne
 - These are expected behaviors for manual verification, not a record of completed test runs.
 
 See [form state regression cases](docs/form-state-checks.md) for repeated submission and selection-reset checks.
+
+For PHP setup errors, see [local server troubleshooting](docs/local-server-checks.md).
