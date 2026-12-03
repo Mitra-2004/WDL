@@ -59,13 +59,15 @@ text-align:center;
 
 function validateForm(){
 
-var name=document.getElementById("name").value;
-var email=document.getElementById("email").value;
+var name=document.getElementById("name").value.trim();
+var email=document.getElementById("email").value.trim();
 var password=document.getElementById("password").value;
 var confirm=document.getElementById("confirm").value;
 var phone=document.getElementById("phone").value;
 
-var emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+var emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+var message=document.getElementById("message");
+message.textContent="";
 
 if(name==""){
 alert("Name cannot be empty");
@@ -87,12 +89,12 @@ alert("Passwords do not match");
 return false;
 }
 
-if(phone.length!=10 || isNaN(phone)){
+if(!/^[0-9]{10}$/.test(phone)){
 alert("Enter valid 10 digit phone number");
 return false;
 }
 
-document.getElementById("message").innerHTML="Registration Successful!";
+message.textContent="Registration Successful!";
 
 return false;
 
@@ -110,21 +112,21 @@ return false;
 
 <form onsubmit="return validateForm()">
 
-<input type="text" id="name" placeholder="Name">
+<input type="text" id="name" placeholder="Name" aria-label="Name" autocomplete="name">
 
-<input type="text" id="email" placeholder="Email">
+<input type="text" id="email" placeholder="Email" aria-label="Email" autocomplete="email" inputmode="email">
 
-<input type="password" id="password" placeholder="Password">
+<input type="password" id="password" placeholder="Password" aria-label="Password" autocomplete="new-password">
 
-<input type="password" id="confirm" placeholder="Confirm Password">
+<input type="password" id="confirm" placeholder="Confirm Password" aria-label="Confirm Password" autocomplete="new-password">
 
-<input type="text" id="phone" placeholder="Phone Number">
+<input type="text" id="phone" placeholder="Phone Number" aria-label="Phone Number" autocomplete="tel-national" inputmode="numeric">
 
 <button type="submit">Register</button>
 
 </form>
 
-<p id="message" class="success"></p>
+<p id="message" class="success" role="status"></p>
 
 </div>
 
