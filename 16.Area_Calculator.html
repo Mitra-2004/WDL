@@ -48,6 +48,13 @@ var shape=document.getElementById("shape").value;
 var a=parseFloat(document.getElementById("value1").value);
 var b=parseFloat(document.getElementById("value2").value);
 
+var output=document.getElementById("result");
+
+if(!Number.isFinite(a) || a<=0 || (shape!=="circle" && (!Number.isFinite(b) || b<=0))){
+output.textContent="Enter positive dimensions for the selected shape.";
+return;
+}
+
 var area;
 
 switch(shape){
@@ -61,7 +68,7 @@ area=0.5*a*b;
 break;
 
 case "circle":
-area=3.14*a*a;
+area=Math.PI*a*a;
 break;
 
 default:
@@ -69,7 +76,7 @@ area="Invalid Shape";
 
 }
 
-document.getElementById("result").innerHTML="Area = "+area;
+output.textContent="Area = "+area;
 
 }
 
@@ -95,7 +102,7 @@ document.getElementById("result").innerHTML="Area = "+area;
 
 <button onclick="calculateArea()">Calculate Area</button>
 
-<h3 id="result"></h3>
+<h3 id="result" aria-live="polite"></h3>
 
 </div>
 
