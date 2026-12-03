@@ -47,6 +47,18 @@ function calculate(){
 var num1=parseFloat(document.getElementById("num1").value);
 var num2=parseFloat(document.getElementById("num2").value);
 var op=document.getElementById("operation").value;
+var output=document.getElementById("result");
+
+if(!Number.isFinite(num1) || !Number.isFinite(num2)){
+output.textContent="Enter two valid numbers.";
+return;
+}
+
+if(op==="/" && num2===0){
+output.textContent="Cannot divide by zero.";
+return;
+}
+
 var result;
 
 switch(op){
@@ -72,7 +84,7 @@ result="Invalid Operation";
 
 }
 
-document.getElementById("result").innerHTML="Result: "+result;
+output.textContent="Result: "+result;
 
 }
 
@@ -99,7 +111,7 @@ document.getElementById("result").innerHTML="Result: "+result;
 
 <button onclick="calculate()">Calculate</button>
 
-<h3 id="result"></h3>
+<h3 id="result" aria-live="polite"></h3>
 
 </div>
 
