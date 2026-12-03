@@ -33,7 +33,7 @@ box-shadow:0 0 10px rgba(0,0,0,0.1);
 
 /* labels */
 
-label{
+label[for], #gender-label{
 font-weight:bold;
 }
 
@@ -83,22 +83,24 @@ background:#0055aa;
 
 <form>
 
-<label>Name</label>
-<input type="text" placeholder="Enter your name" required>
+<label for="name">Name</label>
+<input id="name" type="text" placeholder="Enter your name" required>
 
-<label>Email</label>
-<input type="email" placeholder="Enter your email" required>
+<label for="email">Email</label>
+<input id="email" type="email" placeholder="Enter your email" required>
 
-<label>Gender</label><br>
+<div role="group" aria-labelledby="gender-label">
+<span id="gender-label">Gender</span><br>
 
-<input type="radio" name="gender" class="gender"> Male
-<input type="radio" name="gender" class="gender"> Female
-<input type="radio" name="gender" class="gender"> Other
+<label><input type="radio" name="gender" class="gender" value="male"> Male</label>
+<label><input type="radio" name="gender" class="gender" value="female"> Female</label>
+<label><input type="radio" name="gender" class="gender" value="other"> Other</label>
+</div>
 
 <br><br>
 
-<label>Date of Birth</label>
-<input type="date">
+<label for="birth-date">Date of Birth</label>
+<input id="birth-date" type="date">
 
 <button type="submit">Submit</button>
 
