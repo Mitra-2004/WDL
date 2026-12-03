@@ -74,7 +74,7 @@ font-weight:bold;
 
 function calculateResult(){
 
-var name=document.getElementById("name").value;
+var name=document.getElementById("name").value.trim();
 
 var m1=parseFloat(document.getElementById("m1").value);
 var m2=parseFloat(document.getElementById("m2").value);
@@ -82,7 +82,20 @@ var m3=parseFloat(document.getElementById("m3").value);
 var m4=parseFloat(document.getElementById("m4").value);
 var m5=parseFloat(document.getElementById("m5").value);
 
-var total=m1+m2+m3+m4+m5;
+var output=document.getElementById("result");
+var marks=[m1,m2,m3,m4,m5];
+
+if(!name){
+output.textContent="Enter the student name.";
+return;
+}
+
+if(marks.some(mark => !Number.isFinite(mark) || mark<0 || mark>100)){
+output.textContent="Enter all five marks between 0 and 100.";
+return;
+}
+
+var total=marks.reduce((sum, mark) => sum+mark, 0);
 
 var percentage=total/5;
 
@@ -97,11 +110,12 @@ grade="C";
 else
 grade="Fail";
 
-document.getElementById("result").innerHTML=
-"Student Name: "+name+
-"<br>Total Marks: "+total+
-"<br>Percentage: "+percentage.toFixed(2)+"%"+
-"<br>Grade: "+grade;
+output.textContent="Student Name: "+name;
+output.append(
+document.createElement("br"), "Total Marks: "+total,
+document.createElement("br"), "Percentage: "+percentage.toFixed(2)+"%",
+document.createElement("br"), "Grade: "+grade
+);
 
 }
 
@@ -129,7 +143,7 @@ document.getElementById("result").innerHTML=
 
 <button onclick="calculateResult()">Calculate Result</button>
 
-<div id="result" class="result"></div>
+<div id="result" class="result" role="status"></div>
 
 </div>
 
