@@ -54,13 +54,13 @@ margin-top:15px;
 
 <h2>College Information Dashboard</h2>
 
-<p id="info">Click the button to load information.</p>
+<p id="info" role="status">Click the button to load information.</p>
 
 <button onclick="showInfo()">Show Information</button>
 
 <h3>Available Courses</h3>
 
-<ul id="courseList">
+<ul id="courseList" aria-live="polite" aria-atomic="true">
 </ul>
 
 <button onclick="addCourse()">Load Courses</button>
@@ -71,7 +71,7 @@ margin-top:15px;
 
 function showInfo(){
 
-document.getElementById("info").innerHTML=
+document.getElementById("info").textContent=
 "I2IT College provides high quality education in Information Technology, Computer Engineering, and Artificial Intelligence.";
 
 }
@@ -82,17 +82,19 @@ var courses=["Information Technology","Computer Engineering","Artificial Intelli
 
 var list=document.getElementById("courseList");
 
-list.innerHTML="";
+var items=document.createDocumentFragment();
 
 for(var i=0;i<courses.length;i++){
 
 var item=document.createElement("li");
 
-item.innerHTML=courses[i];
+item.textContent=courses[i];
 
-list.appendChild(item);
+items.appendChild(item);
 
 }
+
+list.replaceChildren(items);
 
 }
 
