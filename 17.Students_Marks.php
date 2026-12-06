@@ -1,6 +1,6 @@
 <?php
 $error = null;
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   $rawName = $_POST['name'] ?? '';
   $rawMarks = $_POST['marks'] ?? [];
   if (!is_string($rawName) || trim($rawName) === '' || !is_array($rawMarks) || count($rawMarks) !== 5 ||
@@ -121,7 +121,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
   <?php if ($error !== null): ?>
   <p role="alert"><?= $error ?></p>
-  <?php elseif ($_SERVER['REQUEST_METHOD'] == 'POST'): ?>
+  <?php elseif (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST'): ?>
 
   <div class="result">
     <h3>Results for <?= $name ?></h3>
