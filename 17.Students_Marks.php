@@ -24,13 +24,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Marks</title>
 
 <style>
   body {
     font-family: Arial;
     background: #f0f4f8;
-    padding: 30px;
+    padding: clamp(12px, 4vw, 30px);
   }
 
   .box {
@@ -55,6 +56,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
   input[type=text],
   input[type=number] {
+    box-sizing: border-box;
     width: 100%;
     padding: 8px;
     border: 1px solid #ccc;
