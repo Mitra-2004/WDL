@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Portfolio</title>
 
 <style>
@@ -13,8 +14,10 @@ margin:0;
 }
 
 .container{
-width:500px;
-margin:60px auto;
+box-sizing:border-box;
+width:calc(100% - 24px);
+max-width:550px;
+margin:clamp(12px, 6vw, 60px) auto;
 background:white;
 padding:25px;
 border-radius:10px;
@@ -31,6 +34,7 @@ font-weight:bold;
 }
 
 input[type="text"]{
+box-sizing:border-box;
 width:100%;
 padding:8px;
 margin:6px 0 15px;
@@ -66,6 +70,7 @@ table,th,td{
 border:1px solid #ccc;
 padding:8px;
 text-align:center;
+overflow-wrap:anywhere;
 }
 
 th{
