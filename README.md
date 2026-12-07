@@ -41,3 +41,5 @@ See [form state regression cases](docs/form-state-checks.md) for repeated submis
 For PHP setup errors, see [local server troubleshooting](docs/local-server-checks.md).
 
 For output encoding checks, see [PHP output escaping](docs/php-output-escaping.md).
+
+For responsive layout and zoom checks, see [narrow viewport review](docs/mobile-form-review.md). For persistence behavior, see [browser reload checks](docs/browser-reload-check.md).
