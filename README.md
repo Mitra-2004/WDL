@@ -43,3 +43,7 @@ For PHP setup errors, see [local server troubleshooting](docs/local-server-check
 For output encoding checks, see [PHP output escaping](docs/php-output-escaping.md).
 
 For responsive layout and zoom checks, see [narrow viewport review](docs/mobile-form-review.md). For persistence behavior, see [browser reload checks](docs/browser-reload-check.md).
+
+## Numeric input caveat
+
+HTML number controls can accept scientific notation in some browsers. When reviewing whole-number fields, test `1e2`, `1.5` and an empty value; verify the parsed number and server-side rules rather than relying on the keyboard or input appearance alone.
