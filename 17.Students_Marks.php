@@ -5,7 +5,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   $rawMarks = $_POST['marks'] ?? [];
   if (!is_string($rawName) || trim($rawName) === '' || !is_array($rawMarks) || count($rawMarks) !== 5 ||
       count(array_filter($rawMarks, function ($mark) {
-        return filter_var($mark, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 100]]) !== false;
+        return (is_string($mark) || is_int($mark)) && filter_var($mark, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 100]]) !== false;
       })) !== 5) {
     $error = 'Enter a name and exactly five integer marks from 0 to 100.';
   } else {
