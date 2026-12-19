@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Registration Form</title>
 
 <style>
@@ -11,7 +13,8 @@ background:#eef2f7;
 }
 
 .container{
-width:380px;
+width:min(380px, calc(100% - 24px));
+box-sizing:border-box;
 margin:50px auto;
 background:white;
 padding:25px;
@@ -25,6 +28,7 @@ color:#003366;
 }
 
 input{
+box-sizing:border-box;
 width:100%;
 padding:8px;
 margin:8px 0;
@@ -94,7 +98,9 @@ alert("Enter valid 10 digit phone number");
 return false;
 }
 
-message.textContent="Registration Successful!";
+document.getElementById("password").value="";
+document.getElementById("confirm").value="";
+message.textContent="Demo validation complete. No account was created or saved.";
 
 return false;
 
@@ -114,7 +120,7 @@ return false;
 
 <input type="text" id="name" placeholder="Name" aria-label="Name" autocomplete="name">
 
-<input type="text" id="email" placeholder="Email" aria-label="Email" autocomplete="email" inputmode="email">
+<input type="email" id="email" placeholder="Email" aria-label="Email" autocomplete="email" inputmode="email">
 
 <input type="password" id="password" placeholder="Password" aria-label="Password" autocomplete="new-password">
 
