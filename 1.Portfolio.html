@@ -56,6 +56,9 @@ border-radius:5px;
 cursor:pointer;
 }
 
+button:disabled{opacity:0.55;cursor:not-allowed;}
+#clear-details{margin-top:12px;}
+
 button:hover{
 background:#0055aa;
 }
@@ -122,6 +125,9 @@ color:white;
 
 </form>
 
+<button type="button" id="clear-details" onclick="clearDetails()" disabled>Clear submitted details</button>
+<p id="portfolio-status" role="status"></p>
+
 <h3 id="submitted-heading">Submitted Details</h3>
 
 <table id="table" aria-labelledby="submitted-heading">
@@ -170,7 +176,16 @@ row.insertCell(2).textContent=gender;
 row.insertCell(3).textContent=hobbies;
 
 document.querySelector("form").reset();
+document.getElementById("clear-details").disabled=false;
+document.getElementById("portfolio-status").textContent="Details added to the local table.";
 
+}
+
+function clearDetails(){
+var table=document.getElementById("table");
+while(table.rows.length>1) table.deleteRow(1);
+document.getElementById("clear-details").disabled=true;
+document.getElementById("portfolio-status").textContent="Submitted details cleared.";
 }
 
 </script>
