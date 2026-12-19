@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I2IT TechCon 2025</title>
 
 <style>
@@ -47,7 +49,7 @@ text-align:center;
 table{
 margin:auto;
 border-collapse:collapse;
-width:60%;
+width:min(700px, 100%);
 background:white;
 }
 
@@ -65,7 +67,8 @@ color:white;
 /* Form */
 
 form{
-width:300px;
+width:min(300px, 100%);
+box-sizing:border-box;
 margin:auto;
 background:white;
 padding:15px;
@@ -73,6 +76,7 @@ border:1px solid #ccc;
 }
 
 input,textarea{
+box-sizing:border-box;
 width:100%;
 padding:6px;
 margin:6px 0;
@@ -148,7 +152,7 @@ guest speakers, and innovative tech discussions for students.</p>
 
 <h2>Contact Us</h2>
 
-<form>
+<form id="contact-form">
 
 <label for="contact-name">Name:</label>
 <input id="contact-name" type="text" autocomplete="name" required>
@@ -157,13 +161,27 @@ guest speakers, and innovative tech discussions for students.</p>
 <input id="contact-email" type="email" autocomplete="email" required>
 
 <label for="contact-message">Message:</label>
-<textarea id="contact-message" rows="3"></textarea>
+<textarea id="contact-message" rows="3" required></textarea>
 
-<button type="submit">Send</button>
+<button type="submit">Check message</button>
 
 </form>
+<p id="contact-status" role="status"></p>
 
 </section>
 
+<script>
+document.getElementById("contact-form").addEventListener("submit",function(event){
+  event.preventDefault();
+  const message=document.getElementById("contact-message");
+  const status=document.getElementById("contact-status");
+  if(!message.value.trim()){
+    status.textContent="Enter a message before continuing.";
+    message.focus();
+    return;
+  }
+  status.textContent="Demo message validated. No email was sent.";
+});
+</script>
 </body>
 </html>
