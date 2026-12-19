@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I2IT College</title>
 
 <style>
@@ -15,11 +17,6 @@ header{
 background:#003366;
 color:white;
 padding:15px;
-}
-
-.logo{
-width:120px;
-margin-top:10px;
 }
 
 a{
@@ -40,7 +37,7 @@ table{
 margin:auto;
 margin-top:20px;
 border-collapse:collapse;
-width:60%;
+width:min(700px, 100%);
 background:white;
 }
 
@@ -64,21 +61,17 @@ color:white;
 <h1>I2IT College</h1>
 </header>
 
-<img src="logo.jpg" class="logo">
-
-<br>
-
-<a href="https://www.isquareit.edu.in" target="_blank">
+<a href="https://www.isquareit.edu.in" target="_blank" rel="noopener noreferrer">
 Visit Official Website
 </a>
 
-<h2>Course - Subjects</h2>
+<h2 id="course-subjects">Course - Subjects</h2>
 
-<table>
+<table aria-labelledby="course-subjects">
 
 <tr>
-<th>Course</th>
-<th>Subjects</th>
+<th scope="col">Course</th>
+<th scope="col">Subjects</th>
 </tr>
 
 <tr>
