@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PHP String Operations</title>
 
 <style>
@@ -64,8 +66,20 @@ Enter String
 </form>
 
 <?php
+(function () {
 
 if($_SERVER["REQUEST_METHOD"]=="POST"){
+
+foreach (['text'] as $field) {
+    if (!isset($_POST[$field]) || !is_string($_POST[$field]) || trim($_POST[$field]) === '') {
+        echo "<div class='result' role='alert'>Please complete all fields using valid text.</div>";
+        return;
+    }
+}
+
+function escapeHtml($value) {
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
 
 $text=$_POST["text"];
 
@@ -89,28 +103,29 @@ $substring=substr($text,0,5);
 
 echo "<div class='result'>";
 
-echo "<b>Original String:</b> $text <br><br>";
+echo "<b>Original String:</b> ".escapeHtml($text)." <br><br>";
 
-echo "<b>Uppercase:</b> $upper <br>";
+echo "<b>Uppercase:</b> ".escapeHtml($upper)." <br>";
 
-echo "<b>Lowercase:</b> $lower <br>";
+echo "<b>Lowercase:</b> ".escapeHtml($lower)." <br>";
 
-echo "<b>First Character Uppercase:</b> $firstUpper <br>";
+echo "<b>First Character Uppercase:</b> ".escapeHtml($firstUpper)." <br>";
 
-echo "<b>First Character of Each Word Uppercase:</b> $wordsUpper <br>";
+echo "<b>First Character of Each Word Uppercase:</b> ".escapeHtml($wordsUpper)." <br>";
 
-echo "<b>Remove Leading Zeros:</b> $removeZeros <br>";
+echo "<b>Remove Leading Zeros:</b> ".escapeHtml($removeZeros)." <br>";
 
-echo "<b>Reversed String:</b> $reverse <br>";
+echo "<b>Reversed String:</b> ".escapeHtml($reverse)." <br>";
 
 echo "<b>String Length:</b> $length <br>";
 
-echo "<b>Substring (first 5 characters):</b> $substring";
+echo "<b>Substring (first 5 characters):</b> ".escapeHtml($substring)."";
 
 echo "</div>";
 
 }
 
+})();
 ?>
 
 </div>
