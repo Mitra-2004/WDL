@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Library Signup</title>
 
 <style>
@@ -11,7 +13,8 @@ background:#eef2f7;
 }
 
 .container{
-width:350px;
+width:min(350px, calc(100% - 24px));
+box-sizing:border-box;
 margin:40px auto;
 background:white;
 padding:20px;
@@ -23,6 +26,7 @@ text-align:center;
 }
 
 input{
+box-sizing:border-box;
 width:100%;
 padding:8px;
 margin:6px 0;
@@ -46,13 +50,14 @@ font-size:14px;
 <script>
 
 function validateForm(){
+document.getElementById("signup-status").textContent="";
 
 var name=document.getElementById("name").value.trim();
-var email=document.getElementById("email").value;
+var email=document.getElementById("email").value.trim();
 var mobile=document.getElementById("mobile").value;
 var password=document.getElementById("password").value;
 
-var emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+var emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 if(name=="" || email=="" || mobile=="" || password==""){
 alert("All fields must be filled");
@@ -74,8 +79,9 @@ alert("Password must be at least 6 characters");
 return false;
 }
 
-alert("Signup Successful");
-return true;
+document.getElementById("password").value="";
+document.getElementById("signup-status").textContent="Valid demo input. No account was created.";
+return false;
 
 }
 
@@ -95,7 +101,7 @@ return true;
 <input type="text" id="name" autocomplete="name">
 
 <label for="email">Email</label>
-<input type="text" id="email" inputmode="email" autocomplete="email">
+<input type="email" id="email" inputmode="email" autocomplete="email">
 
 <label for="mobile">Mobile Number</label>
 <input type="text" id="mobile" inputmode="numeric" autocomplete="tel-national">
@@ -106,6 +112,7 @@ return true;
 <button type="submit">Signup</button>
 
 </form>
+<p id="signup-status" role="status"></p>
 
 </div>
 
