@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feedback Form</title>
 
 <style>
@@ -74,10 +76,22 @@ Feedback
 </form>
 
 <?php
+(function () {
 
 date_default_timezone_set("Asia/Kolkata");
 
 if($_SERVER["REQUEST_METHOD"]=="POST"){
+
+foreach (['name','feedback'] as $field) {
+    if (!isset($_POST[$field]) || !is_string($_POST[$field]) || trim($_POST[$field]) === '') {
+        echo "<div class='result' role='alert'>Please complete all fields using valid text.</div>";
+        return;
+    }
+}
+
+function escapeHtml($value) {
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
 
 $name=$_POST["name"];
 $feedback=$_POST["feedback"];
@@ -86,9 +100,9 @@ echo "<div class='result'>";
 
 echo "<b>Thank you for your feedback!</b><br><br>";
 
-echo "<b>Name:</b> ".$name."<br>";
+echo "<b>Name:</b> ".escapeHtml($name)."<br>";
 
-echo "<b>Feedback:</b> ".$feedback."<br><br>";
+echo "<b>Feedback:</b> ".escapeHtml($feedback)."<br><br>";
 
 echo "<b>Date:</b> ".date("d-m-Y")."<br>";
 
@@ -98,6 +112,7 @@ echo "</div>";
 
 }
 
+})();
 ?>
 
 </div>
