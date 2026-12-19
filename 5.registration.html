@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Registration</title>
 
 <style>
@@ -23,7 +25,8 @@ padding:15px;
 /* form container */
 
 .container{
-width:400px;
+width:min(400px, calc(100% - 24px));
+box-sizing:border-box;
 margin:40px auto;
 background:white;
 padding:25px;
@@ -40,6 +43,7 @@ font-weight:bold;
 /* inputs */
 
 input{
+box-sizing:border-box;
 width:100%;
 padding:8px;
 margin:6px 0 15px;
@@ -81,13 +85,13 @@ background:#0055aa;
 
 <div class="container">
 
-<form>
+<form id="registration-form">
 
 <label for="name">Name</label>
-<input id="name" type="text" placeholder="Enter your name" required>
+<input id="name" type="text" autocomplete="name" placeholder="Enter your name" required>
 
 <label for="email">Email</label>
-<input id="email" type="email" placeholder="Enter your email" required>
+<input id="email" type="email" autocomplete="email" placeholder="Enter your email" required>
 
 <div role="group" aria-labelledby="gender-label">
 <span id="gender-label">Gender</span><br>
@@ -100,13 +104,24 @@ background:#0055aa;
 <br><br>
 
 <label for="birth-date">Date of Birth</label>
-<input id="birth-date" type="date">
+<input id="birth-date" type="date" autocomplete="bday">
 
 <button type="submit">Submit</button>
 
 </form>
+<p id="registration-status" role="status"></p>
 
 </div>
+
+<script>
+const dob=document.getElementById("birth-date");
+const now=new Date();
+dob.max=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+document.getElementById("registration-form").addEventListener("submit",function(event){
+  event.preventDefault();
+  document.getElementById("registration-status").textContent="Demo validation complete. No registration was submitted or saved.";
+});
+</script>
 
 </body>
 </html>
