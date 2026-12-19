@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Area Calculator</title>
 
 <style>
@@ -42,6 +44,19 @@ color:#003366;
 
 <script>
 
+function updateDimensions(){
+var shape=document.getElementById("shape").value;
+var first=document.getElementById("value1");
+var second=document.getElementById("value2");
+var labels=shape==="circle"?["Radius","Not required"]:shape==="triangle"?["Base","Height"]:["Length","Width"];
+first.placeholder=labels[0];
+first.setAttribute("aria-label",labels[0]);
+second.placeholder=labels[1];
+second.setAttribute("aria-label",labels[1]);
+second.disabled=shape==="circle";
+document.getElementById("result").textContent="";
+}
+
 function calculateArea(){
 
 var shape=document.getElementById("shape").value;
@@ -72,11 +87,12 @@ area=Math.PI*a*a;
 break;
 
 default:
-area="Invalid Shape";
+output.textContent="Invalid shape.";
+return;
 
 }
 
-output.textContent="Area = "+area;
+output.textContent=Number.isFinite(area)? "Area = "+area : "Area exceeds the supported numeric range.";
 
 }
 
@@ -84,21 +100,21 @@ output.textContent="Area = "+area;
 
 </head>
 
-<body>
+<body onload="updateDimensions()">
 
 <div class="container">
 
 <h2>Area Calculator</h2>
 
-<select id="shape">
+<select id="shape" aria-label="Shape" onchange="updateDimensions()">
 <option value="rectangle">Rectangle</option>
 <option value="triangle">Triangle</option>
 <option value="circle">Circle</option>
 </select>
 
-<input type="number" id="value1" placeholder="Enter value 1">
+<input type="number" id="value1" step="any" placeholder="Enter value 1">
 
-<input type="number" id="value2" placeholder="Enter value 2 (not needed for circle)">
+<input type="number" id="value2" step="any" placeholder="Enter value 2 (not needed for circle)">
 
 <button onclick="calculateArea()">Calculate Area</button>
 
