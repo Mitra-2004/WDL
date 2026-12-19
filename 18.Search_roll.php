@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roll Number Search</title>
 
 <style>
@@ -53,17 +55,22 @@ padding:10px;
 <form method="POST">
 
 Enter Roll Number
-<input type="number" name="roll" required>
+<input type="number" name="roll" min="1" step="1" required>
 
 <button type="submit">Search</button>
 
 </form>
 
 <?php
+(function () {
 
 if($_SERVER["REQUEST_METHOD"]=="POST"){
 
-$roll=$_POST["roll"];
+$roll=filter_input(INPUT_POST, 'roll', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+if ($roll === false || $roll === null) {
+    echo "<div class='result' role='alert'>Enter a positive whole roll number.</div>";
+    return;
+}
 
 /* Array of roll numbers */
 
@@ -71,7 +78,7 @@ $roll_numbers=array(101,102,103,104,105,106);
 
 /* Search value */
 
-if(in_array($roll,$roll_numbers)){
+if(in_array($roll,$roll_numbers,true)){
 
 echo "<div class='result'>";
 echo "Roll Number <b>$roll</b> found in the list.";
@@ -89,6 +96,7 @@ echo "</div>";
 
 }
 
+})();
 ?>
 
 </div>
