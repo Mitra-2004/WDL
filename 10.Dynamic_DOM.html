@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dynamic DOM Content</title>
 
 <style>
@@ -12,7 +14,8 @@ margin:0;
 }
 
 .container{
-width:450px;
+width:min(450px, calc(100% - 32px));
+box-sizing:border-box;
 margin:50px auto;
 background:white;
 padding:25px;
@@ -60,10 +63,12 @@ margin-top:15px;
 
 <h3>Available Courses</h3>
 
-<ul id="courseList" aria-live="polite" aria-atomic="true">
+<ul id="courseList">
 </ul>
 
-<button onclick="addCourse()">Load Courses</button>
+<p id="courseStatus" role="status"></p>
+
+<button type="button" onclick="addCourse()">Load Courses</button>
 
 </div>
 
@@ -95,6 +100,7 @@ items.appendChild(item);
 }
 
 list.replaceChildren(items);
+document.getElementById("courseStatus").textContent=courses.length+" courses loaded.";
 
 }
 
