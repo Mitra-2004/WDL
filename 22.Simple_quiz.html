@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simple Quiz</title>
 
 <style>
@@ -49,6 +51,11 @@ text-align:center;
 
 function checkScore(){
 
+var answered=document.querySelectorAll('.question input[type="radio"]:checked').length;
+if(answered!==10){
+    document.getElementById("result").textContent="Please answer all 10 questions ("+answered+" answered).";
+    return;
+}
 var score=0;
 
 if(document.querySelector('input[name="q1"]:checked')?.value=="b") score++;
@@ -62,7 +69,7 @@ if(document.querySelector('input[name="q8"]:checked')?.value=="b") score++;
 if(document.querySelector('input[name="q9"]:checked')?.value=="c") score++;
 if(document.querySelector('input[name="q10"]:checked')?.value=="a") score++;
 
-document.getElementById("result").innerHTML=
+document.getElementById("result").textContent=
 "Your Score: "+score+" / 10";
 
 }
