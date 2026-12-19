@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Student Result Dashboard</title>
 
 <!-- Overall Page Theme (External Style Concept) -->
@@ -12,7 +14,8 @@ margin:0;
 }
 
 .container{
-width:60%;
+box-sizing:border-box;
+width:min(800px, calc(100% - 24px));
 margin:40px auto;
 background:white;
 padding:20px;
@@ -33,6 +36,8 @@ color:#444;
 
 <!-- Internal CSS (Table Styling) -->
 <style>
+.table-scroll{overflow-x:auto;}
+.table-scroll:focus-visible{outline:2px solid #003366;outline-offset:3px;}
 table{
 width:100%;
 border-collapse:collapse;
@@ -41,8 +46,9 @@ margin-top:20px;
 
 table,th,td{
 border:1px solid #ccc;
-padding:10px;
+padding:clamp(4px, 2vw, 10px);
 text-align:center;
+overflow-wrap:anywhere;
 }
 
 th{
@@ -64,6 +70,7 @@ background:#f9f9f9;
 <h1>Student Result Dashboard</h1>
 <h2 id="semester-performance">Semester Performance</h2>
 
+<div class="table-scroll" role="region" aria-labelledby="semester-performance" tabindex="0">
 <table aria-labelledby="semester-performance">
 
 <tr>
@@ -97,6 +104,7 @@ background:#f9f9f9;
 </tr>
 
 </table>
+</div>
 
 </div>
 
