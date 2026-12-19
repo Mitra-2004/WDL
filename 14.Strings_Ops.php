@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PHP String Manipulation</title>
 
 <style>
@@ -60,8 +62,20 @@ Enter String:
 </form>
 
 <?php
+(function () {
 
 if($_SERVER["REQUEST_METHOD"]=="POST"){
+
+foreach (['text'] as $field) {
+    if (!isset($_POST[$field]) || !is_string($_POST[$field]) || trim($_POST[$field]) === '') {
+        echo "<div class='result' role='alert'>Please complete all fields using valid text.</div>";
+        return;
+    }
+}
+
+function escapeHtml($value) {
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
 
 $text=$_POST["text"];
 
@@ -70,14 +84,15 @@ $reverse=strrev($text);
 $substring=substr($text,0,5);
 
 echo "<div class='result'>";
-echo "<b>Original String:</b> ".$text."<br>";
+echo "<b>Original String:</b> ".escapeHtml($text)."<br>";
 echo "<b>Length:</b> ".$length."<br>";
-echo "<b>Reversed String:</b> ".$reverse."<br>";
-echo "<b>Substring (first 5 characters):</b> ".$substring;
+echo "<b>Reversed String:</b> ".escapeHtml($reverse)."<br>";
+echo "<b>Substring (first 5 characters):</b> ".escapeHtml($substring);
 echo "</div>";
 
 }
 
+})();
 ?>
 
 </div>
