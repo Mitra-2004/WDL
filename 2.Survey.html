@@ -164,7 +164,14 @@ if(!name){
   nameInput.setCustomValidity("");
   return;
 }
-var age=document.getElementById("age").value;
+var ageInput=document.getElementById("age");
+var age=ageInput.valueAsNumber;
+if(!Number.isInteger(age) || age<0 || age>120){
+  ageInput.setCustomValidity("Enter a whole age between 0 and 120.");
+  ageInput.reportValidity();
+  ageInput.setCustomValidity("");
+  return;
+}
 
 var g=document.querySelector('input[name="gender"]:checked');
 var gender=g?g.value:"";
