@@ -3,7 +3,7 @@ $error = null;
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
   $rawName = $_POST['name'] ?? '';
   $rawMarks = $_POST['marks'] ?? [];
-  if (!is_string($rawName) || trim($rawName) === '' || !is_array($rawMarks) || count($rawMarks) !== 5 ||
+  if (!is_string($rawName) || trim($rawName) === '' || !is_array($rawMarks) || count($rawMarks) !== 5 || array_keys($rawMarks) !== range(0, 4) ||
       count(array_filter($rawMarks, function ($mark) {
         return (is_string($mark) || is_int($mark)) && filter_var($mark, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 100]]) !== false;
       })) !== 5) {
@@ -97,25 +97,26 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
   <h2>Student Marks Entry</h2>
 
-  <form method="POST">
+  <form method="POST" aria-describedby="marks-help">
+    <p id="marks-help">Enter five whole-number marks from 0 to 100.</p>
 
     <label for="student-name">Student Name</label>
     <input id="student-name" type="text" name="name" placeholder="Enter name" required>
 
     <label for="mark-1">Subject 1 Marks</label>
-    <input id="mark-1" type="number" name="marks[]" min="0" max="100" required>
+    <input id="mark-1" type="number" name="marks[]" min="0" max="100" step="1" required>
 
     <label for="mark-2">Subject 2 Marks</label>
-    <input id="mark-2" type="number" name="marks[]" min="0" max="100" required>
+    <input id="mark-2" type="number" name="marks[]" min="0" max="100" step="1" required>
 
     <label for="mark-3">Subject 3 Marks</label>
-    <input id="mark-3" type="number" name="marks[]" min="0" max="100" required>
+    <input id="mark-3" type="number" name="marks[]" min="0" max="100" step="1" required>
 
     <label for="mark-4">Subject 4 Marks</label>
-    <input id="mark-4" type="number" name="marks[]" min="0" max="100" required>
+    <input id="mark-4" type="number" name="marks[]" min="0" max="100" step="1" required>
 
     <label for="mark-5">Subject 5 Marks</label>
-    <input id="mark-5" type="number" name="marks[]" min="0" max="100" required>
+    <input id="mark-5" type="number" name="marks[]" min="0" max="100" step="1" required>
 
     <button type="submit">Calculate</button>
 
