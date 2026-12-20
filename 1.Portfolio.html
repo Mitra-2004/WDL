@@ -96,25 +96,25 @@ color:white;
 <label for="name">Name</label>
 <input type="text" id="name" required>
 
-<label>Course</label>
+<label id="course-label">Course</label>
 
-<div class="options">
+<div class="options" role="group" aria-labelledby="course-label">
 <label style="font-weight:normal"><input type="radio" name="course" value="IT"> IT</label><br>
 <label style="font-weight:normal"><input type="radio" name="course" value="Computer"> Computer Engineering</label><br>
 <label style="font-weight:normal"><input type="radio" name="course" value="AI"> Artificial Intelligence</label>
 </div>
 
-<label>Gender</label>
+<label id="gender-label">Gender</label>
 
-<div class="options">
+<div class="options" role="group" aria-labelledby="gender-label">
 <label style="font-weight:normal"><input type="radio" name="gender" value="Male"> Male</label><br>
 <label style="font-weight:normal"><input type="radio" name="gender" value="Female"> Female</label><br>
 <label style="font-weight:normal"><input type="radio" name="gender" value="Others"> Others</label>
 </div>
 
-<label>Hobbies</label>
+<label id="hobbies-label">Hobbies</label>
 
-<div class="options">
+<div class="options" role="group" aria-labelledby="hobbies-label">
 <label style="font-weight:normal"><input type="checkbox" value="Reading" class="hobby"> Reading</label><br>
 <label style="font-weight:normal"><input type="checkbox" value="Traveling" class="hobby"> Traveling</label><br>
 <label style="font-weight:normal"><input type="checkbox" value="Sports" class="hobby"> Sports</label><br>
