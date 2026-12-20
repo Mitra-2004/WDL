@@ -64,6 +64,8 @@ font-size:15px;
 margin-top:10px;
 }
 
+button:disabled{opacity:0.55;cursor:not-allowed;}
+
 button:hover{
 background:#0055aa;
 }
@@ -135,6 +137,9 @@ color:white;
 
 </form>
 
+<button type="button" id="clear-responses" onclick="clearResponses()" disabled>Clear survey responses</button>
+<p id="survey-status" role="status"></p>
+
 <h3 id="responses-heading">Survey Responses</h3>
 
 <table id="table" aria-labelledby="responses-heading">
@@ -188,7 +193,16 @@ row.insertCell(2).textContent=gender;
 row.insertCell(3).textContent=interests;
 
 document.querySelector("form").reset();
+document.getElementById("clear-responses").disabled=false;
+document.getElementById("survey-status").textContent="Response added to the local table.";
 
+}
+
+function clearResponses(){
+var table=document.getElementById("table");
+while(table.rows.length>1) table.deleteRow(1);
+document.getElementById("clear-responses").disabled=true;
+document.getElementById("survey-status").textContent="Survey responses cleared.";
 }
 
 </script>
